@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kareemhishem7-cmd.github.io/orderbooster-web/sitemap.xml
