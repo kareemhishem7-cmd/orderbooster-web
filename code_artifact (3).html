@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مضخم الأوردرات (OrderBooster) — تضخيم صوت إشعارات طلبات رايدر فوق الأغاني والمكالمات</title>
+    <meta name="description" content="مضخم الأوردرات (OrderBooster) تطبيق أندرويد مجاني لمناديب التوصيل وطلبات رايدر يقوم بتضخيم صوت إشعارات الأوردرات فوق الأغاني والفيديو والمكالمات تلقائياً، يعمل أوفلاين 100% بدون صلاحية إنترنت.">
+    <meta name="keywords" content="مضخم الأوردرات, OrderBooster, تضخيم صوت اشعارات طلبات, طلبات رايدر, Talabat Rider notification sound booster, رفع صوت الاشعارات اندرويد, تنبيه أوردرات التوصيل">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / WhatsApp & Facebook Preview -->
+    <meta property="og:title" content="مضخم الأوردرات (OrderBooster) — لا تفوّت أوردر تاني">
+    <meta property="og:description" content="تطبيق أندرويد مجاني لمناديب التوصيل يوقف الأغاني والفيديو تلقائياً ويضخّم صوت إشعارات طلبات رايدر فوق المكالمات. أوفلاين 100% بدون صلاحية إنترنت.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_EG">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="مضخم الأوردرات (OrderBooster)">
+    <meta name="twitter:description" content="تضخيم صوت إشعارات طلبات رايدر فوق الأغاني والمكالمات — أوفلاين 100% ومجاني.">
+
+    <!-- الصق هنا كود التحقق من Google Search Console -->
+    <!-- <meta name="google-site-verification" content="YOUR_GOOGLE_VERIFICATION_CODE" /> -->
+
+    <!-- JSON-LD Structured Data for Google Search -->
+    <script type="application/ld+json" id="appSchemaJson">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "مضخم الأوردرات (OrderBooster)",
+      "operatingSystem": "Android 8.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "softwareVersion": "2.1",
+      "description": "تطبيق أندرويد مجاني لتضخيم صوت إشعارات طلبات رايدر وتطبيقات التوصيل فوق الأغاني والفيديو والمكالمات، يعمل أوفلاين بالكامل بدون صلاحية إنترنت.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EGP"
+      }
+    }
+    </script>
+
+    <!-- Google Font: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        darkbg: '#090B10',
+                        cardbg: '#121620',
+                        brand: '#FF5A00',
+                        brandLight: '#FF8A3D',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+            background-color: #090B10;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* Ambient orange hero glow */
+        .hero-glow {
+            background:
+                radial-gradient(circle at 50% 12%, rgba(255, 90, 0, 0.20) 0%, rgba(255, 90, 0, 0.04) 38%, transparent 68%),
+                radial-gradient(circle at 85% 75%, rgba(255, 138, 61, 0.08) 0%, transparent 50%);
+        }
+
+        /* Frosted dark glass card */
+        .glass-card {
+            background: rgba(18, 22, 32, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Glowing primary button */
+        .btn-glow {
+            box-shadow: 0 0 28px rgba(255, 90, 0, 0.42);
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 44px rgba(255, 90, 0, 0.68);
+            transform: translateY(-2px);
+        }
+        .btn-glow:active {
+            transform: scale(0.98);
+        }
+
+        /* Custom Range Slider */
+        input[type="range"].boost-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.12);
+            height: 7px;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"].boost-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #FF5A00;
+            border: 2.5px solid #FFFFFF;
+            cursor: pointer;
+            box-shadow: 0 0 14px rgba(255, 90, 0, 0.75);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].boost-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type="range"].boost-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #FF5A00;
+            border: 2.5px solid #FFFFFF;
+            cursor: pointer;
+            box-shadow: 0 0 14px rgba(255, 90, 0, 0.75);
+        }
+
+        /* Phone vibration animation */
+        @keyframes phoneVibrate {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            15% { transform: translate(-3.5px, 1px) rotate(-0.9deg); }
+            30% { transform: translate(3.5px, -1px) rotate(0.9deg); }
+            45% { transform: translate(-3px, -1px) rotate(-0.7deg); }
+            60% { transform: translate(3px, 1px) rotate(0.7deg); }
+            75% { transform: translate(-2px, 1px) rotate(-0.4deg); }
+        }
+        .phone-shaking {
+            animation: phoneVibrate 0.24s linear infinite;
+        }
+
+        /* Equalizer & soundwave bars */
+        @keyframes eqBounce {
+            0%, 100% { transform: scaleY(0.25); }
+            50% { transform: scaleY(1); }
+        }
+        .eq-bar {
+            transform-origin: bottom;
+            transition: opacity 0.25s ease;
+        }
+        .eq-playing .eq-bar {
+            animation: eqBounce 0.55s ease-in-out infinite;
+        }
+        .eq-playing .eq-bar:nth-child(2) { animation-delay: 0.12s; animation-duration: 0.45s; }
+        .eq-playing .eq-bar:nth-child(3) { animation-delay: 0.22s; animation-duration: 0.60s; }
+        .eq-playing .eq-bar:nth-child(4) { animation-delay: 0.08s; animation-duration: 0.50s; }
+        .eq-playing .eq-bar:nth-child(5) { animation-delay: 0.18s; animation-duration: 0.42s; }
+
+        /* Alert soundwave animation */
+        @keyframes wavePulse {
+            0%, 100% { transform: scaleY(0.3); opacity: 0.5; }
+            50% { transform: scaleY(1); opacity: 1; }
+        }
+        .alert-wave-bar {
+            animation: wavePulse 0.35s ease-in-out infinite;
+            transform-origin: center;
+        }
+        .alert-wave-bar:nth-child(2) { animation-delay: 0.07s; }
+        .alert-wave-bar:nth-child(3) { animation-delay: 0.14s; }
+        .alert-wave-bar:nth-child(4) { animation-delay: 0.21s; }
+        .alert-wave-bar:nth-child(5) { animation-delay: 0.10s; }
+        .alert-wave-bar:nth-child(6) { animation-delay: 0.18s; }
+
+        /* Floating Talabat Notification */
+        .order-notif {
+            transform: translateY(-140%);
+            opacity: 0;
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+        }
+        .order-notif.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Pulsing orange tap target ring for the 7-step guide */
+        @keyframes tapPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 90, 0, 0.85), 0 0 18px rgba(255, 90, 0, 0.55);
+            }
+            70% {
+                box-shadow: 0 0 0 11px rgba(255, 90, 0, 0), 0 0 24px rgba(255, 90, 0, 0.25);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 90, 0, 0), 0 0 18px rgba(255, 90, 0, 0.55);
+            }
+        }
+        .tap-ring {
+            border: 2.5px solid #FF5A00 !important;
+            animation: tapPulse 1.45s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+
+        @keyframes badgeFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+        .tap-badge {
+            animation: badgeFloat 1.45s ease-in-out infinite;
+            box-shadow: 0 6px 18px rgba(255, 90, 0, 0.55);
+        }
+
+        /* Smooth screen fade for guide steps */
+        .guide-screen {
+            display: none;
+            animation: screenFade 0.25s ease;
+        }
+        .guide-screen.active {
+            display: flex;
+        }
+        @keyframes screenFade {
+            from { opacity: 0; transform: scale(0.985); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand/30 selection:text-white">
+
+    <!-- ==================== STICKY NAVBAR ==================== -->
+    <header class="sticky top-0 z-50 bg-darkbg/85 backdrop-blur-lg border-b border-white/[0.08]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="#" class="flex items-center gap-3 group shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand to-brandLight flex items-center justify-center shadow-lg shadow-brand/30 group-hover:scale-105 transition-transform">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M11 5L6 9H3C2.45 9 2 9.45 2 10V14C2 14.55 2.45 15 3 15H6L11 19V5Z" fill="#FFFFFF"/>
+                        <path d="M15.54 8.46C16.48 9.4 17 10.67 17 12C17 13.32 16.48 14.59 15.54 15.53" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M18.36 5.64C20.05 7.33 21 9.62 21 12C21 14.39 20.05 16.68 18.36 18.36" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="font-black text-base sm:text-lg text-white tracking-tight">مضخم الأوردرات</span>
+                    <span data-sync="version-short" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-brand/15 text-brandLight border border-brand/30" dir="ltr">v2.1</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-slate-300">
+                <a href="#simulator" class="hover:text-white transition-colors">جرّب المحاكي</a>
+                <a href="#features" class="hover:text-white transition-colors">المميزات</a>
+                <a href="#install-guide" class="hover:text-white transition-colors">طريقة التثبيت بالصور</a>
+            </nav>
+
+            <a href="OrderBooster.apk" download="OrderBooster.apk" data-sync="apk-link"
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand hover:bg-brandLight text-white font-extrabold text-xs sm:text-sm transition-all shadow-md shadow-brand/25 shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span>تحميل APK</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 1. HERO SECTION ==================== -->
+        <section class="relative pt-12 pb-16 lg:pt-20 lg:pb-24 hero-glow">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center">
+                    <!-- Top Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-brand/10 border border-brand/30 text-brandLight text-xs sm:text-sm font-extrabold mb-7">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brand animate-pulse shadow-[0_0_10px_#FF5A00]"></span>
+                        <span>الإصدار <span data-sync="version-short" dir="ltr">v2.1</span> • تحديث سلس فوق القديم بدون مسح</span>
+                    </div>
+
+                    <!-- Glowing Orange Rounded-Square App Icon -->
+                    <div class="flex justify-center mb-6">
+                        <div class="relative">
+                            <div class="absolute -inset-3 bg-brand/35 rounded-[2rem] blur-2xl pointer-events-none"></div>
+                            <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-[1.75rem] bg-gradient-to-br from-brand to-brandLight flex items-center justify-center shadow-2xl shadow-brand/40 border border-white/20">
+                                <svg class="w-11 h-11 sm:w-12 sm:h-12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M11 5L6 9H3C2.45 9 2 9.45 2 10V14C2 14.55 2.45 15 3 15H6L11 19V5Z" fill="#FFFFFF"/>
+                                    <path d="M15.54 8.46C16.48 9.4 17 10.67 17 12C17 13.32 16.48 14.59 15.54 15.53" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round"/>
+                                    <path d="M18.36 5.64C20.05 7.33 21 9.62 21 12C21 14.39 20.05 16.68 18.36 18.36" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Headline & Subtitle -->
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight mb-4">
+                        لا تفوّت أوردر تاني.. مهما كان صوت الشارع أو الأغاني عالي
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg lg:text-xl leading-relaxed max-w-2xl mx-auto mb-9 font-semibold">
+                        تطبيق <strong class="text-white">مضخم الأوردرات (OrderBooster)</strong> يوقف الأغاني والفيديو تلقائياً ويغطي حتى على المكالمات بصوت مضخّم فوق 100%
+                    </p>
+
+                    <!-- Primary & Secondary CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="OrderBooster.apk" download="OrderBooster.apk" data-sync="apk-link"
+                           class="w-full sm:w-auto inline-flex flex-col items-center justify-center px-8 py-3.5 rounded-2xl bg-gradient-to-l from-brand to-brandLight text-white btn-glow">
+                            <span class="flex items-center gap-2.5 font-black text-base sm:text-lg">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7 10 12 15 17 10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                <span>تحميل التطبيق الآن (APK)</span>
+                            </span>
+                            <span data-sync="download-meta" class="text-[11px] font-bold text-white/90 mt-0.5" dir="ltr">v2.1 • 4.6 MB • Android 8+</span>
+                        </a>
+
+                        <a href="#install-guide"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white/[0.06] hover:bg-white/[0.11] border border-white/[0.12] text-slate-100 font-extrabold text-sm sm:text-base transition-colors">
+                            <span>📸 شاهد طريقة التثبيت بالصور (7 خطوات)</span>
+                        </a>
+                    </div>
+
+                    <!-- 3-Item Trust & Privacy Strip -->
+                    <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-right">
+                        <div class="glass-card rounded-2xl p-4 flex items-center gap-3.5 border-emerald-500/25">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                    <polyline points="9 12 11 14 15 10"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-sm font-black text-white">أوفلاين 100%</div>
+                                <div class="text-xs text-slate-400 font-semibold">بدون صلاحية إنترنت نهائياً</div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-4 flex items-center gap-3.5 border-brand/25">
+                            <div class="w-10 h-10 rounded-xl bg-brand/15 text-brandLight flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+                                    <path d="M21 3v5h-5"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-sm font-black text-white">تحديث سلس فوق القديم</div>
+                                <div class="text-xs text-slate-400 font-semibold">توقيع دائم — إعداداتك محفوظة</div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-4 flex items-center gap-3.5 border-sky-500/25">
+                            <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                                    <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                                    <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                                    <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-sm font-black text-white">اختيار أي تطبيق بالأيقونات</div>
+                                <div class="text-xs text-slate-400 font-semibold">بدون كتابة أكواد أو أسماء حزم</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. INTERACTIVE LIVE PHONE SIMULATOR ==================== -->
+        <section id="simulator" class="py-16 lg:py-24 border-t border-white/[0.06] scroll-mt-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                    <!-- Explanation Side -->
+                    <div class="lg:col-span-6 text-center lg:text-right">
+                        <span class="text-xs font-extrabold text-brandLight uppercase tracking-wider">تجربة حية من المتصفح</span>
+                        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white mt-2 mb-4">جرّب قوة المضخم بنفسك قبل التحميل</h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                            شغّل أغنية في المحاكي الأول، اظبط قوة التضخيم من السلايدر، وبعدها اضغط <strong class="text-white">"محاكاة وصول أوردر جديد"</strong>. هتلاحظ فوراً إن الأغنية وقفت، إشعار طلبات نزل، الموبايل اهتز، وصوت التنبيه ضرب بقوة وبعدها الأغنية رجعت تشتغل لوحدها.
+                        </p>
+
+                        <div class="space-y-3 text-right max-w-md mx-auto lg:mx-0">
+                            <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.07]">
+                                <span class="w-8 h-8 rounded-xl bg-brand/15 text-brandLight font-black text-sm flex items-center justify-center shrink-0">1</span>
+                                <span class="text-sm font-bold text-slate-200">اضغط "تشغيل أغنية في الخلفية" (تعمل أوفلاين من المتصفح)</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.07]">
+                                <span class="w-8 h-8 rounded-xl bg-brand/15 text-brandLight font-black text-sm flex items-center justify-center shrink-0">2</span>
+                                <span class="text-sm font-bold text-slate-200">حرّك سلايدر قوة التضخيم من <span dir="ltr">+0 dB</span> حتى <span dir="ltr">+10 dB</span></span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.07]">
+                                <span class="w-8 h-8 rounded-xl bg-brand/15 text-brandLight font-black text-sm flex items-center justify-center shrink-0">3</span>
+                                <span class="text-sm font-bold text-slate-200">اضغط "محاكاة وصول أوردر جديد" وشوف الفرق بنفسك</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phone Mockup Side -->
+                    <div class="lg:col-span-6 flex justify-center">
+                        <div class="relative w-full max-w-[350px]">
+                            <div class="absolute -inset-4 bg-brand/20 rounded-[3rem] blur-2xl pointer-events-none"></div>
+
+                            <div id="phoneFrame" class="relative rounded-[2.6rem] bg-[#0C0F16] p-3 border-[3px] border-white/[0.14] shadow-2xl overflow-hidden">
+
+                                <!-- Floating Talabat Rider Order Notification -->
+                                <div id="orderNotification" class="order-notif absolute top-4 left-4 right-4 z-30 rounded-2xl bg-[#1A202E]/95 backdrop-blur-md border border-brand/60 p-3 shadow-2xl shadow-brand/30">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-brand flex items-center justify-center shrink-0 shadow-md shadow-brand/40">
+                                            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                                            </svg>
+                                        <span data-sync="version-short" class="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-white/[0.06] text-slate-400" dir="ltr">v2.1</span>
+                                    </div>
+                                        <div class="min-w-0 flex-1">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <span class="text-xs font-black text-brandLight">Talabat Rider</span>
+                                                <span class="text-[10px] text-slate-400 font-semibold">الآن</span>
+                                            </div>
+                                            <div class="text-xs font-extrabold text-white truncate mt-0.5">أوردر جديد متاح الآن! 🛵🔥</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Speaker Notch -->
+                                <div class="w-24 h-4 bg-[#07090D] rounded-full mx-auto mb-2.5 border border-white/[0.07]"></div>
+
+                                <!-- Phone Screen -->
+                                <div class="rounded-[2rem] bg-[#121620] border border-white/[0.07] p-4 space-y-4">
+                                    <!-- Mini App Header -->
+                                    <div class="flex items-center justify-between border-b border-white/[0.07] pb-3">
+                                        <div class="flex items-center gap-2.5">
+                                            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand to-brandLight flex items-center justify-center shadow-md shadow-brand/25">
+                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                                    <path d="M11 5L6 9H3C2.45 9 2 9.45 2 10V14C2 14.55 2.45 15 3 15H6L11 19V5Z" fill="#FFFFFF"/>
+                                                    <path d="M15.54 8.46C16.48 9.4 17 10.67 17 12C17 13.32 16.48 14.59 15.54 15.53" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="text-sm font-black text-white leading-tight">مضخم الأوردرات</div>
+                                                <div class="flex items-center gap-1.5 text-[11px] font-bold mt-0.5">
+                                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                                    <span class="text-emerald-400">شغال ومستعد للشفت</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-lg bg-white/[0.06] text-slate-400" dir="ltr">v2.1</span>
+                                    </div>
+
+                                    <!-- Background Music Status Box -->
+                                    <div class="bg-darkbg/80 rounded-2xl p-3.5 border border-white/[0.06]">
+                                        <div class="flex items-center justify-between mb-2.5">
+                                            <span id="musicStateLabel" class="text-xs font-bold text-slate-300">الأغنية في الخلفية: متوقفة</span>
+                                            <div id="musicEq" class="flex items-end gap-1 h-4 opacity-30">
+                                                <span class="eq-bar w-1 h-full rounded-full bg-emerald-400"></span>
+                                                <span class="eq-bar w-1 h-full rounded-full bg-emerald-400"></span>
+                                                <span class="eq-bar w-1 h-full rounded-full bg-emerald-400"></span>
+                                                <span class="eq-bar w-1 h-full rounded-full bg-emerald-400"></span>
+                                                <span class="eq-bar w-1 h-full rounded-full bg-emerald-400"></span>
+                                            </div>
+                                        </div>
+                                        <button id="bgMusicBtn" type="button"
+                                                class="w-full py-2.5 px-3 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/[0.1] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all">
+                                            <span id="bgMusicIcon">🎵</span>
+                                            <span id="bgMusicText">تشغيل أغنية في الخلفية</span>
+                                        </button>
+                                    </div>
+
+                                    <!-- Boost Gain Slider -->
+                                    <div class="bg-darkbg/80 rounded-2xl p-3.5 border border-white/[0.06]">
+                                        <div class="flex items-center justify-between text-xs font-bold mb-2">
+                                            <span class="text-slate-200">قوة التضخيم (Boost Gain)</span>
+                                            <span id="boostVal" class="text-brandLight bg-brand/15 px-2.5 py-0.5 rounded-lg font-extrabold" dir="ltr">+8 dB</span>
+                                        </div>
+                                        <input id="boostSlider" type="range" min="0" max="10" step="1" value="8" class="w-full boost-slider">
+                                        <div class="flex justify-between text-[10px] text-slate-500 font-bold mt-1.5" dir="ltr">
+                                            <span>+0 dB</span>
+                                            <span>+5 dB</span>
+                                            <span>+10 dB</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Live Soundwaves Bar (visible during alert) -->
+                                    <div id="alertSoundwaves" class="hidden items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-brand/15 border border-brand/35">
+                                        <span class="text-[11px] font-extrabold text-brandLight ml-2">تضخيم نشط</span>
+                                        <span class="alert-wave-bar w-1 h-5 rounded-full bg-brandLight"></span>
+                                        <span class="alert-wave-bar w-1 h-7 rounded-full bg-brand"></span>
+                                        <span class="alert-wave-bar w-1 h-4 rounded-full bg-amber-400"></span>
+                                        <span class="alert-wave-bar w-1 h-7 rounded-full bg-brand"></span>
+                                        <span class="alert-wave-bar w-1 h-5 rounded-full bg-brandLight"></span>
+                                        <span class="alert-wave-bar w-1 h-3 rounded-full bg-amber-300"></span>
+                                    </div>
+
+                                    <!-- Simulate Order Trigger -->
+                                    <div class="flex gap-2">
+                                        <button id="simulateOrderBtn" type="button"
+                                                class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-l from-brand to-brandLight hover:opacity-95 active:scale-[0.98] text-white font-extrabold text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-brand/30">
+                                            <span>🔔</span>
+                                            <span id="simulateOrderText">محاكاة وصول أوردر جديد</span>
+                                        </button>
+                                        <button id="stopAlertBtn" type="button"
+                                                class="hidden py-3 px-3.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 font-extrabold text-xs transition-all">
+                                            إيقاف
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. FEATURES GRID (4 MODERN GLASS CARDS) ==================== -->
+        <section id="features" class="py-16 lg:py-24 border-t border-white/[0.06] scroll-mt-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-extrabold text-brandLight uppercase tracking-wider">مميزات التطبيق</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white mt-2 mb-3">مصمم عشان يحل المشكلة من جذورها</h2>
+                    <p class="text-slate-400 text-sm sm:text-base">أربع مميزات أساسية تضمنلك تسمع كل أوردر بوضوح تام مهما كانت ظروف الشفت.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
+                    <!-- Feature 1 -->
+                    <div class="glass-card rounded-3xl p-6 sm:p-7 hover:border-brand/40 transition-all group">
+                        <div class="w-12 h-12 rounded-2xl bg-brand/15 text-brand flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 18V5l12-2v13"></path>
+                                <circle cx="6" cy="18" r="3"></circle>
+                                <circle cx="18" cy="16" r="3"></circle>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-white mb-2">يغلب الأغاني والفيديو والمكالمات</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">يسحب قناة الصوت (Audio Focus) ويوقف يوتيوب وسبوتيفاي تلقائياً، ويرفع التنبيه حتى <span dir="ltr">+10 dB</span> مع صفارة واضحة أثناء المكالمات.</p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="glass-card rounded-3xl p-6 sm:p-7 hover:border-brand/40 transition-all group">
+                        <div class="w-12 h-12 rounded-2xl bg-brand/15 text-brand flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-white mb-2">قائمة تطبيقات بالأيقونات والبحث</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">اختر طلبات أو أي تطبيق من جهازك بضغطة واحدة بدون كتابة أكواد أو أسماء حزم، مع إمكانية تفعيل أو إيقاف أي تطبيق بسهولة.</p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="glass-card rounded-3xl p-6 sm:p-7 hover:border-brand/40 transition-all group">
+                        <div class="w-12 h-12 rounded-2xl bg-brand/15 text-brand flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-white mb-2">نغمة MP3 مخصصة ومدة مرنة</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">ارفع أي نغمة MP3 من موبايلك وحدد مدة التنبيه من 2 إلى 10 ثواني مع اهتزاز قوي متقطع.</p>
+                    </div>
+
+                    <!-- Feature 4 -->
+                    <div class="glass-card rounded-3xl p-6 sm:p-7 hover:border-brand/40 transition-all group">
+                        <div class="w-12 h-12 rounded-2xl bg-brand/15 text-brand flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <polyline points="9 12 11 14 15 10"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-white mb-2">أمان تام وتحديثات مباشرة</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">بدون صلاحية إنترنت نهائياً، وموقّع بمفتاح ثابت عشان أي تحديث جديد يركب فوق القديم مباشرة بدون مسح إعداداتك.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. INTERACTIVE 7-STEP VISUAL INSTALLATION GUIDE ==================== -->
+        <section id="install-guide" class="py-16 lg:py-24 border-t border-white/[0.06] bg-white/[0.015] scroll-mt-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- Header -->
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <span class="text-xs font-extrabold text-brandLight uppercase tracking-wider">دليل مصوّر خطوة بخطوة</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white mt-2 mb-3">
+                        طريقة التثبيت بالصور (تخطي رسالة حماية Play في 30 ثانية)
+                    </h2>
+                </div>
+
+                <!-- Reassuring Info Box -->
+                <div class="glass-card rounded-3xl p-5 sm:p-6 mb-10 border-emerald-500/25 bg-emerald-500/[0.04] max-w-4xl mx-auto">
+                    <div class="flex flex-col sm:flex-row items-start gap-4">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <polyline points="9 12 11 14 15 10"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-extrabold text-emerald-300 mb-1">ليه Google Play للحماية بيوقف التثبيت مؤقتاً؟ وهل التطبيق آمن؟</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                جوجل بتوقف تلقائياً أي تطبيق بينزل من بره متجر Play وبيطلب إذن قراءة إشعارات الأوردرات كإجراء روتيني. اطمّن تماماً: <strong class="text-white">مضخم الأوردرات لا يملك صلاحية إنترنت أصلاً (أوفلاين 100%)</strong>، فمستحيل يبعت أي بيانات، وكمان <strong class="text-emerald-300">جوجل بترجّع تفعّل الحماية تلقائياً تاني يوم</strong> (أو تقدر ترجّعها بنفسك فور التثبيت).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Quick Step Pills & Counter -->
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-6 lg:hidden">
+                    <span id="mobileStepCounter" class="text-sm font-black text-brandLight bg-brand/15 border border-brand/30 px-4 py-1.5 rounded-full">الخطوة 1 من 7</span>
+                    <div id="quickStepPills" class="flex items-center gap-1.5 flex-wrap justify-center">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+
+                <!-- 2-Column Interactive Walkthrough -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+                    <!-- RIGHT COLUMN (RTL): Clickable 7-Step List -->
+                    <div class="lg:col-span-6 space-y-2.5 order-2 lg:order-1">
+                        <div class="hidden lg:flex items-center justify-between mb-3 px-1">
+                            <span class="text-sm font-extrabold text-slate-300">اضغط على أي خطوة لمشاهدة شاشتها:</span>
+                            <span id="desktopStepCounter" class="text-xs font-black text-brandLight bg-brand/15 border border-brand/30 px-3 py-1 rounded-full">الخطوة 1 من 7</span>
+                        </div>
+
+                        <div id="stepsList" class="space-y-2.5">
+                            <!-- Step 1 -->
+                            <button type="button" data-step="1" class="step-item w-full text-right p-4 rounded-2xl border transition-all flex items-start gap-3.5 bg-brand/10 border-brand/50">
+                                <span class="step-num w-8 h-8 rounded-xl bg-brand text-white font-black text-sm flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="font-extrabold text-sm sm:text-base text-white">افتح متجر Google Play واضغط على صورة حسابك</div>
+                                    <div class="text-xs text-slate-400 mt-1">أيقونة الحساب موجودة فوق على الشمال في الشاشة الرئيسية لمتجر Play.</div>
+                                </div>
+                            </button>
+
+                            <!-- Step 2 -->
+                            <button type="button" data-step="2" class="step-item w-full text-right p-4 rounded-2xl border transition-all flex items-start gap-3.5 bg-white/[0.03] border-white/[0.07] hover:border-white/20">
+                                <span class="step-num w-8 h-8 rounded-xl bg-white/[0.08] text-slate-300 font-black text-sm flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="font-extrabold text-sm sm:text-base text-white">اختر «Play للحماية» من القائمة</div>
+                                    <div class="text-xs text-slate-400 mt-1">هتلاقيها بعلامة الدرع تحت «الدفعات والاشتراكات».</div>
+                                </div>
+                            </button>
+
+                            <!-- Step 3 -->
+                            <button type="button" data-step="3" class="step-item w-full text-right p-4 rounded-2xl border transition-all flex items-start gap-3.5 bg-white/[0.03] border-white/[0.07] hover:border-white/20">
+                                <span class="step-num w-8 h-8 rounded-xl bg-white/[0.08] text-slate-300 font-black text-sm flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="font-extrabold text-sm sm:text-base text-white">اضغط على علامة الترس (الإعدادات) فوق على الشمال</div>
+                                    <div class="text-xs text-slate-400 mt-1">أيقونة الترس ⚙ الموجودة في الزاوية العلوية اليسرى لصفحة Play للحماية.</div>
+                                </div>
+                            </button>
+
+                            <!-- Step 4 -->
+                            <button type="button" data-step="4" class="step-item w-full text-right p-4 rounded-2xl border transition-all flex items-start gap-3.5 bg-white/[0.03] border-white/[0.07] hover:border-white/20">
+                                <span class="step-num w-8 h-8 rounded-xl bg-white/[0.08] text-slate-300 font-black text-sm flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="font-extrabold text-sm sm:text-base text-white">اقفل مفتاح «فحص التطبيقات باستخدام Play للحماية»</div>
+                                    <div class="text-xs text-slate-400 mt-1">اضغط على أول مفتاح أزرق عشان توقف الفحص مؤقتاً لحد ما تثبّت التطبيق.</div>
+                                </div>
+                            </button>
+
+                            <!-- Step 5 -->
+                            <button type="button" data-step="5" class="step-item w-full text-right p-4 rounded-2xl border transition-all flex items-start gap-3.5 bg-white/[0.03] border-white/[0.07] hover:border-white/20">
+                                <span class="step-num w-8 h-8 rounded-xl bg-white/[0.08] text-slate-300 font-black text-sm flex items-center justify-center shrink-0 mt-0.5">5</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="font-extrabold text-sm sm:text-base text-white">اضغط على «الإيقاف مؤقتاً» في الرسالة</div>
+                                    <div class="text-xs text-slate-400 mt-1">اختر «الإيقاف مؤقتاً» (وسيُعاد تفعيل الحماية تلقائياً غداً).</div>
+                                </div>
+                            </button>
+
+                            <!-- Step 6 -->
+                            <button type="button" data-step="6" class="step-item w-full text-right p-4 rounded-2xl border transition-all flex items-start gap-3.5 bg-white/[0.03] border-white/[0.07] hover:border-white/20">
+                                <span class="step-num w-8 h-8 rounded-xl bg-white/[0.08] text-slate-300 font-black text-sm flex items-center justify-center shrink-0 mt-0.5">6</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="font-extrabold text-sm sm:text-base text-white">افتح ملف OrderBooster.apk واضغط «تثبيت»</div>
+                                    <div class="text-xs text-slate-400 mt-1">افتح الملف من التنزيلات (Downloads) واضغط «تثبيت».</div>
+                                </div>
+                            </button>
+
+                            <!-- Step 7 -->
+                            <button type="button" data-step="7" class="step-item w-full text-right p-4 rounded-2xl border transition-all flex items-start gap-3.5 bg-white/[0.03] border-white/[0.07] hover:border-white/20">
+                                <span class="step-num w-8 h-8 rounded-xl bg-white/[0.08] text-slate-300 font-black text-sm flex items-center justify-center shrink-0 mt-0.5">7</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="font-extrabold text-sm sm:text-base text-white">مبروك! اضغط «فتح» وفعّل الأذونات</div>
+                                    <div class="text-xs text-slate-400 mt-1">تم تثبيت التطبيق بنجاح — اضغط «فتح» واستمتع بالتضخيم.</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- LEFT COLUMN (RTL): Live Android Dark Mode Phone Screen Mockup -->
+                    <div class="lg:col-span-6 flex flex-col items-center order-1 lg:order-2 lg:sticky lg:top-24">
+                        <div class="relative w-full max-w-[335px]">
+                            <div class="absolute -inset-3 bg-brand/15 rounded-[2.8rem] blur-2xl pointer-events-none"></div>
+
+                            <!-- Realistic Android Phone Frame -->
+                            <div class="relative rounded-[2.5rem] bg-[#0B0D12] p-2.5 border-[3px] border-white/[0.15] shadow-2xl">
+                                <!-- Android Status Bar -->
+                                <div class="bg-[#121212] rounded-t-[2rem] px-5 pt-2.5 pb-1.5 flex items-center justify-between text-[10px] font-bold text-slate-300" dir="ltr">
+                                    <span>5:21</span>
+                                    <div class="w-16 h-3.5 bg-black rounded-full"></div>
+                                    <div class="flex items-center gap-1.5">
+                                        <span>Wi-Fi</span>
+                                        <span class="px-1 rounded bg-white/15 text-[9px]">89%</span>
+                                    </div>
+                                </div>
+
+                                <!-- Android Screen Viewport (Fixed height for smooth switching) -->
+                                <div class="bg-[#121212] rounded-b-[2rem] h-[495px] overflow-hidden relative flex flex-col text-right select-none">
+
+                                    <!-- ===== STEP 1 SCREEN: Google Play Home ===== -->
+                                    <div id="screen-1" class="guide-screen active flex-col h-full p-3.5 justify-between">
+                                        <div>
+                                            <!-- Top Bar -->
+                                            <div class="flex items-center justify-between mb-4 pt-1">
+                                                <!-- Google Play Logo (Right in RTL) -->
+                                                <div class="flex items-center gap-1.5">
+                                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                                                        <path d="M3 2.5L13.5 12L3 21.5V2.5Z" fill="#00D2FF"/>
+                                                        <path d="M13.5 12L17.5 8L4.5 2L13.5 12Z" fill="#00F076"/>
+                                                        <path d="M13.5 12L4.5 22L17.5 16L13.5 12Z" fill="#FF3A44"/>
+                                                        <path d="M17.5 8L21 10C22.2 10.7 22.2 13.3 21 14L17.5 16L13.5 12L17.5 8Z" fill="#FFC900"/>
+                                                    </svg>
+                                                    <span class="text-xs font-extrabold text-slate-200">Google Play</span>
+                                                </div>
+
+                                                <!-- Bell + Generic User Avatar (Left in RTL) -->
+                                                <div class="flex items-center gap-2.5">
+                                                    <div class="w-7 h-7 rounded-full bg-white/[0.06] flex items-center justify-center text-slate-400">
+                                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path></svg>
+                                                    </div>
+                                                    <!-- Highlighted Target -->
+                                                    <div class="relative">
+                                                        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-slate-600 to-slate-800 flex items-center justify-center text-white tap-ring">
+                                                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                                                <circle cx="12" cy="7" r="4"></circle>
+                                                            </svg>
+                                                        </div>
+                                                        <div class="tap-badge absolute -bottom-8 left-0 whitespace-nowrap bg-brand text-white text-[10px] font-black px-2.5 py-0.5 rounded-full z-20">
+                                                            اضغط هنا ↑
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Category Pills -->
+                                            <div class="flex items-center gap-2 mb-4 overflow-hidden opacity-75">
+                                                <span class="px-3 py-1 rounded-lg bg-white/[0.08] text-[10px] text-slate-300 font-bold">قائمة الأكثر رواجاً</span>
+                                                <span class="px-3 py-1 rounded-lg bg-white/[0.05] text-[10px] text-slate-400 font-bold">التطبيقات المميزة</span>
+                                            </div>
+
+                                            <!-- Abstract Placeholder Featured Card -->
+                                            <div class="rounded-2xl bg-gradient-to-br from-slate-800/80 to-slate-900 border border-white/[0.06] p-3.5 mb-4">
+                                                <div class="h-24 rounded-xl bg-gradient-to-l from-indigo-950/80 to-slate-800/80 mb-3 flex items-center justify-center">
+                                                    <span class="text-[11px] font-bold text-slate-400">متجر Google Play</span>
+                                                </div>
+                                                <div class="flex items-center justify-between">
+                                                    <div class="space-y-1.5 w-2/3">
+                                                        <div class="h-2.5 bg-white/15 rounded-full w-3/4"></div>
+                                                        <div class="h-2 bg-white/10 rounded-full w-1/2"></div>
+                                                    </div>
+                                                    <div class="px-3 py-1 rounded-full bg-[#A8C7FA]/20 text-[#A8C7FA] text-[10px] font-bold">تثبيت</div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Abstract App List Rows -->
+                                            <div class="space-y-3 opacity-60">
+                                                <div class="flex items-center gap-3">
+                                                    <div class="w-11 h-11 rounded-xl bg-white/10 shrink-0"></div>
+                                                    <div class="flex-1 space-y-1.5">
+                                                        <div class="h-2.5 bg-white/15 rounded-full w-1/2"></div>
+                                                        <div class="h-2 bg-white/10 rounded-full w-1/3"></div>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-center gap-3">
+                                                    <div class="w-11 h-11 rounded-xl bg-white/10 shrink-0"></div>
+                                                    <div class="flex-1 space-y-1.5">
+                                                        <div class="h-2.5 bg-white/15 rounded-full w-2/5"></div>
+                                                        <div class="h-2 bg-white/10 rounded-full w-1/4"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Bottom Nav -->
+                                        <div class="border-t border-white/[0.08] pt-2.5 flex items-center justify-around text-[10px] text-slate-400 font-bold">
+                                            <span class="text-[#A8C7FA]">الألعاب</span>
+                                            <span>التطبيقات</span>
+                                            <span>بحث</span>
+                                            <span>الكتب</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- ===== STEP 2 SCREEN: Google Play Account Menu ===== -->
+                                    <div id="screen-2" class="guide-screen flex-col h-full p-3.5 bg-[#1B1C1E]">
+                                        <div class="flex items-center justify-between mb-3">
+                                            <span class="text-slate-400 text-base font-bold px-1">✕</span>
+                                            <span class="text-xs font-extrabold text-slate-300">Google</span>
+                                            <span class="w-5"></span>
+                                        </div>
+
+                                        <!-- Generic Anonymous Account Card -->
+                                        <div class="rounded-2xl bg-[#282A2C] p-3 mb-3">
+                                            <div class="flex items-center gap-3 mb-2.5">
+                                                <div class="w-10 h-10 rounded-full bg-slate-600 flex items-center justify-center text-white shrink-0">
+                                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                                        <circle cx="12" cy="7" r="4"></circle>
+                                                    </svg>
+                                                </div>
+                                                <div class="min-w-0">
+                                                    <div class="text-xs font-extrabold text-white">حسابك على Google</div>
+                                                    <div class="text-[11px] text-slate-400" dir="ltr">user@gmail.com</div>
+                                                </div>
+                                            </div>
+                                            <div class="text-center py-1.5 rounded-full border border-white/15 text-[11px] font-bold text-slate-200">
+                                                إدارة حسابك على Google
+                                            </div>
+                                        </div>
+
+                                        <!-- Menu List -->
+                                        <div class="rounded-2xl bg-[#282A2C] divide-y divide-white/[0.06] overflow-visible">
+                                            <div class="px-3.5 py-3 flex items-center gap-3 text-xs text-slate-300 font-bold">
+                                                <span class="opacity-60">▦</span>
+                                                <span>إدارة التطبيقات والأجهزة</span>
+                                            </div>
+                                            <div class="px-3.5 py-3 flex items-center gap-3 text-xs text-slate-300 font-bold">
+                                                <span class="opacity-60">🔔</span>
+                                                <span>الإشعارات والعروض</span>
+                                            </div>
+                                            <div class="px-3.5 py-3 flex items-center gap-3 text-xs text-slate-300 font-bold">
+                                                <span class="opacity-60">💳</span>
+                                                <span>الدفعات والاشتراكات</span>
+                                            </div>
+
+                                            <!-- Highlighted Target: Play للحماية -->
+                                            <div class="relative px-3.5 py-3 flex items-center justify-between bg-brand/15 rounded-xl tap-ring z-10">
+                                                <div class="flex items-center gap-3 text-xs text-white font-black">
+                                                    <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                                        <polygon points="10 9 15 12 10 15 10 9" fill="currentColor"></polygon>
+                                                    </svg>
+                                                    <span>Play للحماية</span>
+                                                </div>
+                                                <span class="tap-badge bg-brand text-white text-[10px] font-black px-2.5 py-0.5 rounded-full">
+                                                    اضغط هنا
+                                                </span>
+                                            </div>
+
+                                            <div class="px-3.5 py-3 flex items-center gap-3 text-xs text-slate-300 font-bold">
+                                                <span class="opacity-60">📁</span>
+                                                <span>المكتبة</span>
+                                            </div>
+                                            <div class="px-3.5 py-3 flex items-center gap-3 text-xs text-slate-300 font-bold">
+                                                <span class="opacity-60">⚙</span>
+                                                <span>الإعدادات</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- ===== STEP 3 SCREEN: Play Protect Main ===== -->
+                                    <div id="screen-3" class="guide-screen flex-col h-full p-4">
+                                        <!-- Top Bar -->
+                                        <div class="flex items-center justify-between mb-8 pt-1">
+                                            <div class="flex items-center gap-3">
+                                                <span class="text-slate-300 text-lg">→</span>
+                                                <span class="text-sm font-extrabold text-white">Play للحماية</span>
+                                            </div>
+                                            <div class="flex items-center gap-2.5">
+                                                <span class="text-slate-400 text-base">↻</span>
+                                                <!-- Highlighted Target: Gear Icon -->
+                                                <div class="relative">
+                                                    <div class="w-9 h-9 rounded-full bg-brand/20 flex items-center justify-center text-white tap-ring">
+                                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                            <circle cx="12" cy="12" r="3"></circle>
+                                                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                                        </svg>
+                                                    </div>
+                                                    <div class="tap-badge absolute -bottom-8 left-0 whitespace-nowrap bg-brand text-white text-[10px] font-black px-2.5 py-0.5 rounded-full z-20">
+                                                        اضغط هنا ↑
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Center Shield -->
+                                        <div class="flex flex-col items-center text-center mt-2">
+                                            <div class="w-16 h-16 rounded-full bg-emerald-500/15 flex items-center justify-center mb-4">
+                                                <svg class="w-9 h-9 text-emerald-400" viewBox="0 0 24 24" fill="currentColor">
+                                                    <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z"/>
+                                                </svg>
+                                            </div>
+                                            <div class="text-sm font-extrabold text-white mb-1">لم يتم العثور على أي تطبيقات ضارة</div>
+                                            <div class="text-[11px] text-slate-400 mb-5">فحصت "Play للحماية" التطبيقات قبل لحظات</div>
+                                            <div class="px-8 py-2 rounded-full border border-white/20 text-xs font-bold text-[#A8C7FA]">فحص</div>
+                                        </div>
+
+                                        <!-- Generic Scanned Apps Row -->
+                                        <div class="mt-8 border-t border-white/[0.08] pt-4">
+                                            <div class="text-xs font-bold text-slate-300 mb-3">التطبيقات التي تم فحصها مؤخراً</div>
+                                            <div class="flex items-center gap-2.5 opacity-60">
+                                                <div class="w-8 h-8 rounded-lg bg-brand/80"></div>
+                                                <div class="w-8 h-8 rounded-lg bg-emerald-500/50"></div>
+                                                <div class="w-8 h-8 rounded-lg bg-sky-500/50"></div>
+                                                <div class="w-8 h-8 rounded-lg bg-amber-500/50"></div>
+                                                <span class="text-[10px] text-slate-400 font-bold">+40 تطبيق آخر</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- ===== STEP 4 SCREEN: Play Protect Settings (Toggle ON) ===== -->
+                                    <div id="screen-4" class="guide-screen flex-col h-full p-4">
+                                        <!-- Top Bar -->
+                                        <div class="flex items-center gap-3 mb-6 pt-1">
+                                            <span class="text-slate-300 text-lg">→</span>
+                                            <span class="text-sm font-extrabold text-white">إعدادات "Play للحماية"</span>
+                                        </div>
+
+                                        <div class="text-[11px] font-bold text-[#A8C7FA] mb-3">عامة</div>
+
+                                        <!-- Toggle 1 (Highlighted Target) -->
+                                        <div class="flex items-center justify-between gap-3 py-3 border-b border-white/[0.06]">
+                                            <div class="flex-1">
+                                                <div class="text-xs font-extrabold text-white leading-snug">فحص التطبيقات باستخدام "Play للحماية"</div>
+                                                <div class="text-[10.5px] text-slate-400 mt-1 leading-relaxed">يمكن أن تفحص خدمة "Play للحماية" هذا الجهاز وتُرسل إليك تحذيرات.</div>
+                                            </div>
+                                            <div class="relative shrink-0">
+                                                <!-- Material 3 Blue ON Toggle -->
+                                                <div class="w-12 h-7 rounded-full bg-[#A8C7FA] p-1 flex items-center justify-end tap-ring">
+                                                    <div class="w-5 h-5 rounded-full bg-[#062E6F]"></div>
+                                                </div>
+                                                <div class="tap-badge absolute -bottom-8 left-0 whitespace-nowrap bg-brand text-white text-[10px] font-black px-2.5 py-0.5 rounded-full z-20">
+                                                    اضغط هنا ↑
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Toggle 2 -->
+                                        <div class="flex items-center justify-between gap-3 py-4 mt-3 border-b border-white/[0.06] opacity-70">
+                                            <div class="flex-1">
+                                                <div class="text-xs font-bold text-slate-200">تحسين رصد التطبيقات الضارة</div>
+                                                <div class="text-[10.5px] text-slate-400 mt-1 leading-relaxed">يمكنك إرسال التطبيقات غير المعروفة إلى Google لتحسين إمكانية رصدها.</div>
+                                            </div>
+                                            <div class="w-12 h-7 rounded-full bg-[#A8C7FA] p-1 flex items-center justify-end shrink-0">
+                                                <div class="w-5 h-5 rounded-full bg-[#062E6F]"></div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mt-5 opacity-55">
+                                            <div class="text-[11px] font-bold text-[#A8C7FA] mb-2">خصوصية التطبيقات</div>
+                                            <div class="text-xs font-bold text-slate-300">أذونات التطبيقات غير المستخدمة</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- ===== STEP 5 SCREEN: Pause Play Protect Modal ===== -->
+                                    <div id="screen-5" class="guide-screen flex-col h-full relative items-center justify-center p-4 bg-black/80">
+                                        <!-- Dimmed Background Hint -->
+                                        <div class="absolute inset-0 p-4 opacity-20 pointer-events-none">
+                                            <div class="text-sm font-bold text-white mb-6">إعدادات "Play للحماية"</div>
+                                            <div class="h-3 bg-white/30 rounded w-3/4 mb-2"></div>
+                                            <div class="h-2 bg-white/20 rounded w-1/2"></div>
+                                        </div>
+
+                                        <!-- Exact Arabic Material 3 Dark Modal -->
+                                        <div class="relative z-10 w-full rounded-[1.75rem] bg-[#2B2D30] border border-white/10 p-5 shadow-2xl text-center">
+                                            <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-300 mb-2">
+                                                <svg class="w-4 h-4 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                                </svg>
+                                                <span>خدمة "Google Play للحماية"</span>
+                                            </div>
+
+                                            <div class="text-base font-black text-white mb-2.5">إيقاف فحص التطبيقات مؤقتاً؟</div>
+
+                                            <p class="text-[11px] text-slate-300 leading-relaxed mb-5 text-right">
+                                                عندما تكون خدمة "Play للحماية" متوقفة مؤقتاً، لن يتم فحص التطبيقات من خارج Google Play. <strong class="text-white">سيُعاد تفعيل الفحص تلقائياً في اليوم الذي يلي الإيقاف المؤقت.</strong>
+                                            </p>
+
+                                            <!-- Highlighted Target: الإيقاف مؤقتاً -->
+                                            <div class="relative mb-2.5">
+                                                <div class="w-full py-2.5 rounded-full bg-[#D3E3FD] text-[#041E49] font-black text-xs tap-ring">
+                                                    الإيقاف مؤقتاً
+                                                </div>
+                                                <div class="tap-badge absolute -top-3 left-2 bg-brand text-white text-[10px] font-black px-2.5 py-0.5 rounded-full z-20">
+                                                    اضغط هنا ↓
+                                                </div>
+                                            </div>
+
+                                            <div class="w-full py-2.5 rounded-full bg-[#D3E3FD]/80 text-[#041E49] font-bold text-xs mb-2.5 opacity-75">
+                                                إيقاف
+                                            </div>
+
+                                            <div class="text-xs font-bold text-slate-300 py-1">إلغاء</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- ===== STEP 6 SCREEN: Android Package Installer (Clean Downloads Backdrop) ===== -->
+                                    <div id="screen-6" class="guide-screen flex-col h-full relative items-center justify-center p-4 bg-[#111318]">
+                                        <!-- Clean Neutral Downloads Backdrop (ZERO WhatsApp / Personal Data) -->
+                                        <div class="absolute inset-0 p-4 opacity-30 pointer-events-none flex flex-col">
+                                            <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+                                                <span class="text-xs font-bold text-white">التنزيلات (Downloads)</span>
+                                                <span class="text-[10px] text-slate-400">اليوم</span>
+                                            </div>
+                                            <div class="p-3 rounded-xl bg-white/[0.06] flex items-center gap-3">
+                                                <div class="w-9 h-9 rounded-lg bg-brand/80"></div>
+                                                <div>
+                                                    <div class="text-xs font-bold text-white" dir="ltr">OrderBooster.apk</div>
+                                                    <div class="text-[10px] text-slate-400" dir="ltr">5.3 MB • APK</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Dim Overlay -->
+                                        <div class="absolute inset-0 bg-black/55"></div>
+
+                                        <!-- Exact Arabic Android Installer Modal -->
+                                        <div class="relative z-10 w-full rounded-2xl bg-[#2E3033] border border-white/10 p-5 shadow-2xl">
+                                            <div class="flex items-center gap-3 mb-3">
+                                                <div class="w-10 h-10 rounded-xl bg-brand flex items-center justify-center shrink-0">
+                                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                                        <path d="M11 5L6 9H3C2.45 9 2 9.45 2 10V14C2 14.55 2.45 15 3 15H6L11 19V5Z" fill="#FFFFFF"/>
+                                                        <path d="M15.54 8.46C16.48 9.4 17 10.67 17 12C17 13.32 16.48 14.59 15.54 15.53" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                                                    </svg>
+                                                </div>
+                                                <div class="text-base font-black text-white">مضخم الأوردرات</div>
+                                            </div>
+
+                                            <div class="text-xs text-slate-200 font-semibold mb-7">هل تريد تثبيت هذا التطبيق؟</div>
+
+                                            <div class="flex items-center justify-end gap-4">
+                                                <span class="text-xs font-bold text-slate-400 px-3 py-1.5">إلغاء</span>
+                                                <div class="relative">
+                                                    <span class="inline-block text-xs font-black text-[#8AB4F8] bg-brand/15 px-4 py-1.5 rounded-lg tap-ring">
+                                                        تثبيت
+                                                    </span>
+                                                    <div class="tap-badge absolute -top-8 left-0 whitespace-nowrap bg-brand text-white text-[10px] font-black px-2.5 py-0.5 rounded-full z-20">
+                                                        اضغط هنا ↓
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- ===== STEP 7 SCREEN: Installed Successfully Modal ===== -->
+                                    <div id="screen-7" class="guide-screen flex-col h-full relative items-center justify-center p-4 bg-[#111318]">
+                                        <!-- Clean Neutral Downloads Backdrop -->
+                                        <div class="absolute inset-0 p-4 opacity-25 pointer-events-none">
+                                            <div class="text-xs font-bold text-white border-b border-white/10 pb-3 mb-4">التنزيلات (Downloads)</div>
+                                        </div>
+                                        <div class="absolute inset-0 bg-black/55"></div>
+
+                                        <!-- Exact Arabic Android Completion Modal -->
+                                        <div class="relative z-10 w-full rounded-2xl bg-[#2E3033] border border-white/10 p-5 shadow-2xl">
+                                            <div class="flex items-center gap-3 mb-3">
+                                                <div class="w-10 h-10 rounded-xl bg-brand flex items-center justify-center shrink-0">
+                                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                                        <path d="M11 5L6 9H3C2.45 9 2 9.45 2 10V14C2 14.55 2.45 15 3 15H6L11 19V5Z" fill="#FFFFFF"/>
+                                                        <path d="M15.54 8.46C16.48 9.4 17 10.67 17 12C17 13.32 16.48 14.59 15.54 15.53" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                                                    </svg>
+                                                </div>
+                                                <div class="text-base font-black text-white">مضخم الأوردرات</div>
+                                            </div>
+
+                                            <div class="flex items-center gap-2 text-xs text-emerald-300 font-bold mb-7">
+                                                <span>✓</span>
+                                                <span>تم تثبيت التطبيق.</span>
+                                            </div>
+
+                                            <div class="flex items-center justify-end gap-4">
+                                                <span class="text-xs font-bold text-slate-400 px-3 py-1.5">تم</span>
+                                                <div class="relative">
+                                                    <span class="inline-block text-xs font-black text-[#8AB4F8] bg-brand/15 px-4 py-1.5 rounded-lg tap-ring">
+                                                        فتح
+                                                    </span>
+                                                    <div class="tap-badge absolute -top-8 left-0 whitespace-nowrap bg-brand text-white text-[10px] font-black px-2.5 py-0.5 rounded-full z-20">
+                                                        اضغط هنا ↓
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 Auto-Reenable Green Badge -->
+                        <div id="step5Note" class="hidden mt-4 max-w-[335px] w-full px-4 py-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-bold text-center">
+                            ✓ يُعاد تفعيل الحماية تلقائياً غداً — وتقدر ترجّعها فور التثبيت
+                        </div>
+
+                        <!-- Previous / Next Controls -->
+                        <div class="mt-5 flex items-center justify-between gap-3 w-full max-w-[335px]">
+                            <button id="prevStepBtn" type="button"
+                                    class="flex-1 py-2.5 px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.11] disabled:opacity-35 disabled:cursor-not-allowed border border-white/[0.1] text-white font-extrabold text-xs transition-all">
+                                → الخطوة السابقة
+                            </button>
+                            <button id="nextStepBtn" type="button"
+                                    class="flex-1 py-2.5 px-4 rounded-xl bg-brand hover:bg-brandLight disabled:opacity-35 disabled:cursor-not-allowed text-white font-extrabold text-xs transition-all shadow-md shadow-brand/25">
+                                الخطوة التالية ←
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Helpful Android 13+ Restricted Settings Callout -->
+                <div class="mt-10 max-w-4xl mx-auto glass-card rounded-2xl p-4 sm:p-5 border-amber-500/30 bg-amber-500/[0.05]">
+                    <div class="flex items-start gap-3">
+                        <span class="text-lg shrink-0">💡</span>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed font-semibold">
+                            <strong class="text-amber-300">ملاحظة لأندرويد 13 فأحدث:</strong> لو مفتاح إذن الإشعارات ظهر مقفول بعد فتح التطبيق، ادخل <strong class="text-white">معلومات التطبيق ← الـ 3 نقط فوق ← السماح بالإعدادات المقيدة</strong>، وارجع فعّل المفتاح.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== 5. BOTTOM CTA ==================== -->
+        <section class="py-16 lg:py-20 border-t border-white/[0.06]">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="glass-card rounded-[2rem] p-8 sm:p-10 border-brand/25 relative overflow-hidden">
+                    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 bg-brand/15 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <h2 class="text-2xl sm:text-3xl font-black text-white mb-3">جاهز تشتغل الشفت من غير ما يفوتك أوردر؟</h2>
+                        <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto mb-7">
+                            حمّل النسخة الموقّعة <strong class="text-white" data-sync="version-short" dir="ltr">v2.1</strong> الآن — وأي تحديث جديد هينزل مستقبلاً هيتثبّت فوق القديم مباشرة من غير ما تمسح التطبيق ولا تفقد إعداداتك أو النغمة اللي اخترتها.
+                        </p>
+                        <a href="OrderBooster.apk" download="OrderBooster.apk" data-sync="apk-link"
+                           class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-l from-brand to-brandLight text-white font-black text-base btn-glow">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            <span>تحميل OrderBooster.apk (<span data-sync="version-short" dir="ltr">v2.1</span>)</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER WITH PACKAGE ID, AUTO VERSION & COPYRIGHT ==================== -->
+    <footer class="border-t border-white/[0.08] py-10 bg-darkbg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-5">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
+                    <!-- Brand -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand to-brandLight flex items-center justify-center shadow-md shadow-brand/25">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M11 5L6 9H3C2.45 9 2 9.45 2 10V14C2 14.55 2.45 15 3 15H6L11 19V5Z" fill="#FFFFFF"/>
+                                <path d="M15.54 8.46C16.48 9.4 17 10.67 17 12C17 13.32 16.48 14.59 15.54 15.53" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-black text-base text-white">مضخم الأوردرات (OrderBooster)</div>
+                            <div class="text-xs text-slate-400 font-semibold">أداة مساعدة مستقلة لتضخيم صوت الإشعارات</div>
+                        </div>
+                    </div>
+
+                    <!-- Package ID Pill + Copy Button & Auto Version Pill -->
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-darkbg/90 border border-white/[0.1] text-xs">
+                            <span class="text-slate-400 font-bold">حزمة التطبيق (Package ID):</span>
+                            <code id="packageIdCode" data-sync="package-name" class="font-mono text-brandLight font-bold" dir="ltr">com.orderbooster.app</code>
+                            <button id="copyPkgBtn" type="button"
+                                    class="px-2.5 py-1 rounded-lg bg-white/[0.08] hover:bg-brand text-white font-extrabold text-[11px] transition-colors">
+                                نسخ
+                            </button>
+                        </div>
+
+                        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-darkbg/90 border border-white/[0.1] text-xs font-bold text-slate-200">
+                            <span class="text-slate-400">الإصدار:</span>
+                            <span data-sync="footer-version" dir="ltr">v2.1 (Build 3) • 4.6 MB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-white/[0.08] pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-right">
+                    <p class="text-xs font-bold text-slate-300">
+                        © 2026 مضخم الأوردرات (OrderBooster) — جميع الحقوق محفوظة.
+                    </p>
+                    <p class="text-[11px] text-slate-500">
+                        تطبيق OrderBooster أداة مساعدة مستقلة غير تابعة رسمياً لشركة طلبات (Talabat).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== INTERACTIVE SCRIPTS ==================== -->
+    <script>
+        /* -------------------- 1. WEB AUDIO LIVE SIMULATOR -------------------- */
+        (function () {
+            const phoneFrame = document.getElementById('phoneFrame');
+            const orderNotification = document.getElementById('orderNotification');
+            const boostSlider = document.getElementById('boostSlider');
+            const boostVal = document.getElementById('boostVal');
+
+            const bgMusicBtn = document.getElementById('bgMusicBtn');
+            const bgMusicText = document.getElementById('bgMusicText');
+            const bgMusicIcon = document.getElementById('bgMusicIcon');
+            const musicStateLabel = document.getElementById('musicStateLabel');
+            const musicEq = document.getElementById('musicEq');
+            const alertSoundwaves = document.getElementById('alertSoundwaves');
+
+            const simulateOrderBtn = document.getElementById('simulateOrderBtn');
+            const simulateOrderText = document.getElementById('simulateOrderText');
+            const stopAlertBtn = document.getElementById('stopAlertBtn');
+
+            let audioCtx = null;
+            let isMusicPlaying = false;
+            let isMusicDucked = false;
+            let musicInterval = null;
+            let musicStep = 0;
+
+            let isAlertPlaying = false;
+            let alertInterval = null;
+            let alertEndTimeout = null;
+
+            function ensureAudioContext() {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!audioCtx) {
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                return audioCtx;
+            }
+
+            boostSlider.addEventListener('input', (e) => {
+                boostVal.textContent = `+${Number(e.target.value)} dB`;
+            });
+
+            const melodyNotes = [220, 261.63, 329.63, 293.66, 246.94, 329.63, 392.00, 329.63];
+            function playMusicStep() {
+                if (!isMusicPlaying || isMusicDucked || !audioCtx) return;
+                const now = audioCtx.currentTime;
+
+                if (musicStep % 2 === 0) {
+                    const kickOsc = audioCtx.createOscillator();
+                    const kickGain = audioCtx.createGain();
+                    kickOsc.type = 'sine';
+                    kickOsc.frequency.setValueAtTime(120, now);
+                    kickOsc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+                    kickGain.gain.setValueAtTime(0.14, now);
+                    kickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                    kickOsc.connect(kickGain);
+                    kickGain.connect(audioCtx.destination);
+                    kickOsc.start(now);
+                    kickOsc.stop(now + 0.2);
+                }
+
+                const freq = melodyNotes[musicStep % melodyNotes.length];
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.055, now + 0.025);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.36);
+
+                musicStep++;
+            }
+
+            function updateMusicVisuals() {
+                if (isMusicPlaying && !isMusicDucked) {
+                    musicEq.classList.add('eq-playing', 'opacity-100');
+                    musicEq.classList.remove('opacity-30');
+                    musicStateLabel.textContent = 'الأغنية في الخلفية: شغالة 🎵';
+                    musicStateLabel.className = 'text-xs font-bold text-emerald-400';
+                } else if (isMusicPlaying && isMusicDucked) {
+                    musicEq.classList.remove('eq-playing', 'opacity-100');
+                    musicEq.classList.add('opacity-30');
+                    musicStateLabel.textContent = 'الأغنية: متوقفة مؤقتاً للأوردر ⏸️';
+                    musicStateLabel.className = 'text-xs font-bold text-amber-400';
+                } else {
+                    musicEq.classList.remove('eq-playing', 'opacity-100');
+                    musicEq.classList.add('opacity-30');
+                    musicStateLabel.textContent = 'الأغنية في الخلفية: متوقفة';
+                    musicStateLabel.className = 'text-xs font-bold text-slate-300';
+                }
+            }
+
+            bgMusicBtn.addEventListener('click', () => {
+                if (isMusicPlaying) {
+                    isMusicPlaying = false;
+                    clearInterval(musicInterval);
+                    musicInterval = null;
+                    bgMusicIcon.textContent = '🎵';
+                    bgMusicText.textContent = 'تشغيل أغنية في الخلفية';
+                    bgMusicBtn.classList.remove('border-emerald-400/40', 'bg-emerald-500/10');
+                } else {
+                    ensureAudioContext();
+                    isMusicPlaying = true;
+                    bgMusicIcon.textContent = '⏸️';
+                    bgMusicText.textContent = 'إيقاف الأغنية في الخلفية';
+                    bgMusicBtn.classList.add('border-emerald-400/40', 'bg-emerald-500/10');
+                    playMusicStep();
+                    musicInterval = setInterval(playMusicStep, 380);
+                }
+                updateMusicVisuals();
+            });
+
+            function playAlertPulse() {
+                if (!isAlertPlaying || !audioCtx) return;
+                const now = audioCtx.currentTime;
+                const db = Number(boostSlider.value);
+                const peakGain = 0.06 + (db / 10) * 0.28;
+
+                const tones = [
+                    { freq: 940, offset: 0.0, dur: 0.14 },
+                    { freq: 1280, offset: 0.16, dur: 0.18 }
+                ];
+
+                tones.forEach((t) => {
+                    const osc = audioCtx.createOscillator();
+                    const filter = audioCtx.createBiquadFilter();
+                    const gain = audioCtx.createGain();
+
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(t.freq, now + t.offset);
+
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(2600, now + t.offset);
+
+                    gain.gain.setValueAtTime(0.001, now + t.offset);
+                    gain.gain.exponentialRampToValueAtTime(peakGain, now + t.offset + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + t.offset + t.dur);
+
+                    osc.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start(now + t.offset);
+                    osc.stop(now + t.offset + t.dur + 0.02);
+                });
+            }
+
+            function stopOrderAlert() {
+                isAlertPlaying = false;
+                clearInterval(alertInterval);
+                clearTimeout(alertEndTimeout);
+                alertInterval = null;
+                alertEndTimeout = null;
+
+                orderNotification.classList.remove('show');
+                phoneFrame.classList.remove('phone-shaking');
+                alertSoundwaves.classList.add('hidden');
+                alertSoundwaves.classList.remove('flex');
+                stopAlertBtn.classList.add('hidden');
+                simulateOrderText.textContent = 'محاكاة وصول أوردر جديد';
+
+                isMusicDucked = false;
+                updateMusicVisuals();
+            }
+
+            simulateOrderBtn.addEventListener('click', () => {
+                if (isAlertPlaying) return;
+                ensureAudioContext();
+                isAlertPlaying = true;
+
+                isMusicDucked = true;
+                updateMusicVisuals();
+
+                orderNotification.classList.add('show');
+                phoneFrame.classList.add('phone-shaking');
+                alertSoundwaves.classList.remove('hidden');
+                alertSoundwaves.classList.add('flex');
+                stopAlertBtn.classList.remove('hidden');
+                simulateOrderText.textContent = 'جاري التنبيه المضخم...';
+
+                playAlertPulse();
+                alertInterval = setInterval(playAlertPulse, 460);
+
+                alertEndTimeout = setTimeout(stopOrderAlert, 3500);
+            });
+
+            stopAlertBtn.addEventListener('click', stopOrderAlert);
+        })();
+
+        /* -------------------- 2. 7-STEP INTERACTIVE INSTALL GUIDE -------------------- */
+        (function () {
+            const totalSteps = 7;
+            let currentStep = 1;
+
+            const stepItems = document.querySelectorAll('.step-item');
+            const screens = document.querySelectorAll('.guide-screen');
+            const prevBtn = document.getElementById('prevStepBtn');
+            const nextBtn = document.getElementById('nextStepBtn');
+            const desktopCounter = document.getElementById('desktopStepCounter');
+            const mobileCounter = document.getElementById('mobileStepCounter');
+            const quickPillsContainer = document.getElementById('quickStepPills');
+            const step5Note = document.getElementById('step5Note');
+
+            // Build quick step pills for mobile
+            for (let i = 1; i <= totalSteps; i++) {
+                const pill = document.createElement('button');
+                pill.type = 'button';
+                pill.textContent = i;
+                pill.dataset.pill = i;
+                pill.className = 'w-7 h-7 rounded-full text-xs font-black transition-all border';
+                pill.addEventListener('click', () => setStep(i));
+                quickPillsContainer.appendChild(pill);
+            }
+
+            function setStep(step) {
+                currentStep = Math.max(1, Math.min(totalSteps, step));
+
+                // Update counters
+                const label = `الخطوة ${currentStep} من ${totalSteps}`;
+                desktopCounter.textContent = label;
+                mobileCounter.textContent = label;
+
+                // Update step list items
+                stepItems.forEach((item) => {
+                    const num = Number(item.dataset.step);
+                    const badge = item.querySelector('.step-num');
+                    if (num === currentStep) {
+                        item.className = 'step-item w-full text-right p-4 rounded-2xl border transition-all flex items-start gap-3.5 bg-brand/10 border-brand/50 shadow-lg shadow-brand/10';
+                        badge.className = 'step-num w-8 h-8 rounded-xl bg-brand text-white font-black text-sm flex items-center justify-center shrink-0 mt-0.5';
+                    } else {
+                        item.className = 'step-item w-full text-right p-4 rounded-2xl border transition-all flex items-start gap-3.5 bg-white/[0.03] border-white/[0.07] hover:border-white/20';
+                        badge.className = 'step-num w-8 h-8 rounded-xl bg-white/[0.08] text-slate-300 font-black text-sm flex items-center justify-center shrink-0 mt-0.5';
+                    }
+                });
+
+                // Update mobile pills
+                quickPillsContainer.querySelectorAll('button').forEach((pill) => {
+                    const num = Number(pill.dataset.pill);
+                    if (num === currentStep) {
+                        pill.className = 'w-7 h-7 rounded-full text-xs font-black transition-all border bg-brand border-brand text-white shadow-md shadow-brand/40';
+                    } else {
+                        pill.className = 'w-7 h-7 rounded-full text-xs font-black transition-all border bg-white/[0.05] border-white/10 text-slate-400';
+                    }
+                });
+
+                // Show active screen
+                screens.forEach((scr) => scr.classList.remove('active'));
+                const activeScreen = document.getElementById(`screen-${currentStep}`);
+                if (activeScreen) activeScreen.classList.add('active');
+
+                // Show green auto-reenable badge on Step 5
+                if (currentStep === 5) {
+                    step5Note.classList.remove('hidden');
+                } else {
+                    step5Note.classList.add('hidden');
+                }
+
+                // Update Prev/Next buttons
+                prevBtn.disabled = currentStep === 1;
+                nextBtn.disabled = currentStep === totalSteps;
+            }
+
+            stepItems.forEach((item) => {
+                item.addEventListener('click', () => setStep(Number(item.dataset.step)));
+            });
+
+            prevBtn.addEventListener('click', () => setStep(currentStep - 1));
+            nextBtn.addEventListener('click', () => setStep(currentStep + 1));
+
+            // Initialize
+            setStep(1);
+        })();
+
+        /* -------------------- 3. AUTO VERSION & FILE SIZE SYNC + COPY PACKAGE ID -------------------- */
+        (function () {
+            const defaults = {
+                versionName: '2.1',
+                versionCode: 3,
+                apkFile: 'OrderBooster.apk',
+                sizeMB: '4.6',
+                packageName: 'com.orderbooster.app',
+                updatedAt: ''
+            };
+
+            function applyAppMeta(meta) {
+                const vShort = `v${meta.versionName}`;
+                const sizeText = `${meta.sizeMB} MB`;
+
+                document.querySelectorAll('[data-sync="version-short"]').forEach((el) => {
+                    el.textContent = vShort;
+                });
+
+                document.querySelectorAll('[data-sync="download-meta"]').forEach((el) => {
+                    el.textContent = `${vShort} • ${sizeText} • Android 8+`;
+                });
+
+                document.querySelectorAll('[data-sync="footer-version"]').forEach((el) => {
+                    el.textContent = `${vShort} (Build ${meta.versionCode}) • ${sizeText}`;
+                });
+
+                document.querySelectorAll('[data-sync="package-name"]').forEach((el) => {
+                    el.textContent = meta.packageName;
+                });
+
+                document.querySelectorAll('[data-sync="apk-link"]').forEach((el) => {
+                    el.setAttribute('href', meta.apkFile);
+                    el.setAttribute('download', meta.apkFile);
+                });
+            }
+
+            // Silent fetch of version.json, with fallback to HEAD request on OrderBooster.apk
+            async function syncVersionMeta() {
+                if (window.location.protocol === 'file:') {
+                    applyAppMeta(defaults);
+                    return;
+                }
+
+                let merged = { ...defaults };
+                let gotJsonSize = false;
+
+                try {
+                    const res = await fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data.versionName) merged.versionName = String(data.versionName);
+                        if (data.versionCode) merged.versionCode = Number(data.versionCode);
+                        if (data.apkFile) merged.apkFile = String(data.apkFile);
+                        if (data.sizeMB) {
+                            merged.sizeMB = String(data.sizeMB);
+                            gotJsonSize = true;
+                        }
+                        if (data.packageName) merged.packageName = String(data.packageName);
+                        if (data.updatedAt) merged.updatedAt = String(data.updatedAt);
+                    }
+                } catch (_) {
+                    // Silent fallback
+                }
+
+                if (!gotJsonSize) {
+                    try {
+                        const headRes = await fetch(merged.apkFile, { method: 'HEAD', cache: 'no-store' });
+                        if (headRes.ok) {
+                            const bytes = Number(headRes.headers.get('content-length'));
+                            if (bytes > 0) {
+                                merged.sizeMB = (bytes / (1024 * 1024)).toFixed(1);
+                            }
+                        }
+                    } catch (_) {
+                        // Silent fallback
+                    }
+                }
+
+                applyAppMeta(merged);
+            }
+
+            // One-click Copy Package ID (iFrame-safe using execCommand)
+            const copyBtn = document.getElementById('copyPkgBtn');
+            const pkgCode = document.getElementById('packageIdCode');
+            if (copyBtn && pkgCode) {
+                copyBtn.addEventListener('click', () => {
+                    const text = pkgCode.textContent.trim();
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = text;
+                    tempInput.setAttribute('readonly', '');
+                    tempInput.style.position = 'absolute';
+                    tempInput.style.left = '-9999px';
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    try {
+                        document.execCommand('copy');
+                        copyBtn.textContent = 'تم النسخ ✓';
+                        copyBtn.classList.add('bg-emerald-600');
+                        setTimeout(() => {
+                            copyBtn.textContent = 'نسخ';
+                            copyBtn.classList.remove('bg-emerald-600');
+                        }, 1800);
+                    } catch (_) {}
+                    document.body.removeChild(tempInput);
+                });
+            }
+
+            applyAppMeta(defaults);
+            syncVersionMeta();
+        })();
+    </script>
+</body>
+</html>
